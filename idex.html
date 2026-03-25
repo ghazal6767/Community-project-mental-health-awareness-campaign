@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teenage Mental Health Awareness</title>
+
+<style>
+  /* ===== BODY & GLOBAL ===== */
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    line-height: 1.8;
+    transition: 0.3s;
+  }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 20px;
+    background: #020617;
+  }
+
+  .top-bar button {
+    padding: 8px 16px;
+    border: 1px solid #64748b;
+    background: transparent;
+    color: #e5e7eb;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .top-bar button:hover {
+    background: #1e293b;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+  }
+
+  header p {
+    opacity: 0.8;
+    margin-top: 10px;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  nav a {
+    color: #cbd5f5;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+  }
+
+  nav a:hover {
+    color: #818cf8;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    max-width: 900px;
+    margin: auto;
+    padding: 50px 20px;
+  }
+
+  h2 {
+    color: #a5b4fc;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .card {
+    background: rgba(30, 41, 59, 0.6);
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  ul, ol {
+    padding-left: 20px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    opacity: 0.7;
+  }
+
+  /* ===== ARABIC MODE ===== */
+  .arabic {
+    direction: rtl;
+    text-align: right;
+    font-family: "Tahoma", sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR / LANGUAGE TOGGLE -->
+<div class="top-bar">
+  <button onclick="toggleLanguage()">🌐 عربي / English</button>
+</div>
+
+<header>
+  <h1 id="title">Teenage Mental Health Awareness</h1>
+  <p id="subtitle">Focus on Jordan and the Middle East</p>
+</header>
+
+<nav>
+  <a href="#about" id="nav1">About</a>
+  <a href="#issues" id="nav2">Issues</a>
+  <a href="#solutions" id="nav3">Solutions</a>
+</nav>
+
+<section>
+  <!-- ABOUT -->
+  <div class="card">
+    <p id="intro">
+      Mental health among teenagers has become an increasingly important global issue, especially in Jordan and the Middle East.
+    </p>
+  </div>
+
+  <!-- IMPORTANCE -->
+  <h2 id="h1">The Growing Importance</h2>
+  <div class="card">
+    <p id="p1">
+      Globally, about one in seven teenagers experiences mental health disorders such as anxiety and depression.
+    </p>
+  </div>
+
+  <!-- JORDAN -->
+  <h2 id="h2">Mental Health in Jordan</h2>
+  <div class="card">
+    <p id="p2">
+      Jordan faces challenges such as economic pressure, refugee populations, and social stress, increasing mental health risks.
+    </p>
+  </div>
+
+  <!-- STIGMA -->
+  <h2 id="h3">Stigma</h2>
+  <div class="card">
+    <p id="p3">
+      Mental health is often misunderstood, preventing teenagers from seeking help.
+    </p>
+  </div>
+
+  <!-- SOLUTIONS -->
+  <h2 id="h4">Solutions</h2>
+  <div class="card">
+    <ul id="list">
+      <li>Raise awareness</li>
+      <li>Support schools</li>
+      <li>Encourage open discussion</li>
+    </ul>
+  </div>
+
+  <!-- VISITOR COUNTER -->
+  <div class="card">
+    <h3>Visitors: <span id="counter">Loading...</span></h3>
+  </div>
+</section>
+
+<footer>
+  <p id="footer">© 2026 School Project</p>
+</footer>
+
+<script>
+/* ===== LANGUAGE TOGGLE ===== */
+let isArabic = false;
+function toggleLanguage() {
+  isArabic = !isArabic;
+  if(isArabic) {
+    document.body.classList.add("arabic");
+    document.getElementById("title").innerText = "التوعية بالصحة النفسية للمراهقين";
+    document.getElementById("subtitle").innerText = "التركيز على الأردن والشرق الأوسط";
+    document.getElementById("nav1").innerText = "حول";
+    document.getElementById("nav2").innerText = "التحديات";
+    document.getElementById("nav3").innerText = "الحلول";
+    document.getElementById("intro").innerText = "أصبحت الصحة النفسية للمراهقين قضية مهمة عالميًا، خاصة في الأردن والشرق الأوسط.";
+    document.getElementById("h1").innerText = "أهمية الصحة النفسية";
+    document.getElementById("p1").innerText = "يعاني واحد من كل سبعة مراهقين عالميًا من اضطرابات نفسية مثل القلق والاكتئاب.";
+    document.getElementById("h2").innerText = "الصحة النفسية في الأردن";
+    document.getElementById("p2").innerText = "يواجه الأردن تحديات مثل الضغوط الاقتصادية ووجود اللاجئين، مما يزيد من المخاطر النفسية.";
+    document.getElementById("h3").innerText = "الوصمة الاجتماعية";
+    document.getElementById("p3").innerText = "غالبًا ما يتم فهم الصحة النفسية بشكل خاطئ، مما يمنع المراهقين من طلب المساعدة.";
+    document.getElementById("h4").innerText = "الحلول";
+    document.getElementById("list").innerHTML = "<li>زيادة الوعي</li><li>دعم المدارس</li><li>تشجيع الحوار المفتوح</li>";
+    document.getElementById("footer").innerText = "© 2026 مشروع مدرسي";
+  } else {
+    location.reload(); // reload back to English
+  }
+}
+
+/* ===== VISITOR COUNTER PLACEHOLDER ===== */
+fetch("https://api.countapi.xyz/hit/jordanmentalhealthproject2026/visits")
+  .then(res => res.json())
+  .then(res => { document.getElementById("counter").innerText = res.value; })
+  .catch(() => { document.getElementById("counter").innerText = "Unavailable"; });
+</script>
+
+</body>
+</html>
